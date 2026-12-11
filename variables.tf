@@ -7,5 +7,5 @@ variable "aws_region" {
 variable "bucket_name" {
   description = "Globally unique S3 bucket name"
   type        = string
-  default     = "s3-application-demo-terraform"
+  default     = "s3-application-demo-terraform2"
 }
