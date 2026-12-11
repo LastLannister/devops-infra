@@ -2,9 +2,9 @@ name: 'Terraform AWS S3 Deployment'
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "init-terraform" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "init-terraform" ]
 
 permissions:
   contents: read
