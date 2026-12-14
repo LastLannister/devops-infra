@@ -44,7 +44,7 @@ resource "aws_iam_role" "lambda_role" {
       Action = "sts:AssumeRole"
       Effect = "Allow"
       Principal = {
-        Service = "https://amazonaws.com"
+        Service = join(".", ["lambda", "amazonaws", "com"])
       }
     }]
   })
