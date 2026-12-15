@@ -43,3 +43,8 @@ jobs:
       - name: Terraform Apply
         if: github.ref == 'refs/heads/init-terraform' && github.event_name == 'push'
         run: terraform apply -auto-approve
+
+      - name: Rollback on Apply Failure
+        if: failure() && steps.apply.outcome == 'failure'
+        run: terraform destroy -auto-approve
+
