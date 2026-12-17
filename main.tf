@@ -27,6 +27,7 @@ data "archive_file" "lambda_zip" {
   output_path = "${path.module}/lambda_function.zip"
 }
 
+
 # 2. Create the S3 Bucket
 resource "aws_s3_bucket" "upload_bucket" {
   bucket_prefix = "lambda-spring-trigger-"
@@ -93,9 +94,10 @@ resource "aws_lambda_permission" "allow_s3" {
   statement_id  = "AllowExecutionFromS3Bucket"
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.s3_forwarder.function_name
-  principal     = "https://amazonaws.com"
+  principal     = "s3.amazonaws.com"
   source_arn    = aws_s3_bucket.upload_bucket.arn
 }
+
 
 
 # 6. Configure S3 Event Notification to Trigger Lambda
