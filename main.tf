@@ -10,7 +10,7 @@ terraform {
     backend "s3" {
       bucket       = "s3-bucket-local0"
       key          = "s3-app/terraform.tfstate"
-      region       = "us-east-1" # Match your bucket's region
+      region       = "ap-south-1" # Match your bucket's region
       encrypt      = true
     }
   }
