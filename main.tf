@@ -46,6 +46,11 @@ import {
   to = aws_iam_role.lambda_role # Replace 'lambda_role' if your resource has a different local name
   id = "s3_to_springboot_lambda_role"
 }
+
+import {
+  to = aws_lambda_function.s3_forwarder # Replace 'lambda_role' if your resource has a different local name
+  id = "s3-to-local-springboot"
+}
 resource "aws_s3_bucket" "upload_bucket" {
   bucket        = "s3-bucket-local0"
   force_destroy = true
