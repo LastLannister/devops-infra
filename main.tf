@@ -7,7 +7,19 @@ terraform {
       version = "~> 5.0"
     }
   }
+    backend "s3" {
+      bucket       = "s3-bucket-local0"
+      key          = "s3-app/terraform.tfstate"
+      region       = "us-east-1" # Match your bucket's region
+      encrypt      = true
+      use_lockfile = true
+    }
+  }
 
+# 4. Matching Resource block (top level)
+resource "aws_s3_bucket" "my_bucket" {
+  bucket = "s3-bucket-local0"
+}
   # Optional: Store state remotely in an existing S3 bucket so CI/CD tracks changes
   # backend "s3" {
   #   bucket = "your-existing-terraform-state-bucket"
