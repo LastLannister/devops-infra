@@ -48,13 +48,6 @@ resource "aws_s3_bucket" "upload_bucket" {
   force_destroy = true
 }
 
-# 2. Create the S3 Bucket
-resource "aws_s3_bucket" "upload_bucket" {
-  bucket        = "lambda-spring-trigger20261217100508217400000001"
-  force_destroy = true
-}
-
-
 # 3. IAM Role for Lambda Execution
 resource "aws_iam_role" "lambda_role" {
   name = "s3_to_springboot_lambda_role"
