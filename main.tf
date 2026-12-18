@@ -39,7 +39,7 @@ data "archive_file" "lambda_zip" {
 }
 
 import {
-  to = aws_s3_bucket.upload_bucket
+  to = aws_s3_bucket.my_bucket
   id = "s3-bucket-local0"
 }
 
