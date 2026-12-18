@@ -41,7 +41,7 @@ data "archive_file" "lambda_zip" {
 
 # 2. Create the S3 Bucket
 resource "aws_s3_bucket" "upload_bucket" {
-  bucket_prefix = "lambda-spring-trigger"
+  bucket = "lambda-spring-trigger20261217100508217400000001"
   force_destroy = true
 }
 
