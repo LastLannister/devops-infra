@@ -119,6 +119,10 @@ resource "aws_lambda_permission" "allow_s3" {
   source_arn    = aws_s3_bucket.upload_bucket.arn
 }
 
+import {
+  to = aws_lambda_permission.allow_s3
+  id = "s3-to-local-springboot/AllowExecutionFromS3Bucket"
+}
 
 
 # 6. Configure S3 Event Notification to Trigger Lambda
