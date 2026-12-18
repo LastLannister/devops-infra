@@ -12,7 +12,6 @@ terraform {
       key          = "s3-app/terraform.tfstate"
       region       = "us-east-1" # Match your bucket's region
       encrypt      = true
-      use_lockfile = true
     }
   }
 
