@@ -25,7 +25,7 @@ resource "aws_s3_bucket" "my_bucket" {
   #   key    = "s3-bucket-project/terraform.tfstate"
   #   region = "ap-south-1"
   # }
-}
+
 
 provider "aws" {
   region = var.aws_region
