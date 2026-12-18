@@ -38,13 +38,15 @@ data "archive_file" "lambda_zip" {
   output_path = "${path.module}/lambda_function.zip"
 }
 
-
-# 2. Create the S3 Bucket
-resource "aws_s3_bucket" "upload_bucket" {
-  bucket        = "lambda-spring-trigger20261217100508217400000001"
-  force_destroy = true
+import {
+  to = aws_s3_bucket.upload_bucket
+  id = "s3-bucket-local0"
 }
 
+resource "aws_s3_bucket" "upload_bucket" {
+  bucket        = "s3-bucket-local0"
+  force_destroy = true
+}
 
 # 3. IAM Role for Lambda Execution
 resource "aws_iam_role" "lambda_role" {
