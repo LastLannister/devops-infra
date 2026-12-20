@@ -72,6 +72,35 @@ resource "aws_iam_role" "lambda_role" {
   })
 }
 
+# 4. Attach CloudWatch Logs and S3 Read Permissions to the Lambda Role
+resource "aws_iam_role_policy" "lambda_policy" {
+  name = "s3_to_springboot_lambda_policy"
+  role = aws_iam_role.lambda_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "logs:PutLogEvents",
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream"
+        ]
+        Resource = "arn:aws:logs:*:*:*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject"
+        ]
+        Resource = "arn:aws:s3:::*/*"
+      }
+    ]
+  })
+}
+
+
 # Attach basic CloudWatch logging permissions
 resource "aws_iam_role_policy_attachment" "lambda_basic_logs" {
   role       = aws_iam_role.lambda_role.name
