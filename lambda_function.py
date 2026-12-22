@@ -1,4 +1,5 @@
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 import os
@@ -32,6 +33,12 @@ def lambda_handler(event, context):
         'Content-Type': f'multipart/form-data; boundary={boundary}',
         'Content-Length': str(len(body))
     }
+    jwt_token = os.environ.get('SPRING_BOOT_JWT_TOKEN', '').strip()
+    if not jwt_token:
+        raise RuntimeError('SPRING_BOOT_JWT_TOKEN is not configured')
+    if jwt_token.lower().startswith('bearer '):
+        jwt_token = jwt_token[7:].strip()
+    headers['Authorization'] = f'Bearer {jwt_token}'
 
     # 4. Send the POST request to your local Spring Boot app
     req = urllib.request.Request(target_url, data=body, headers=headers, method='POST')
@@ -40,6 +47,9 @@ def lambda_handler(event, context):
             res_body = res.read().decode('utf-8')
             print(f"Successfully posted {filename}. Spring Boot response: {res_body}")
             return {'statusCode': res.getcode(), 'body': res_body}
+    except urllib.error.HTTPError as e:
+        print(f"Spring Boot returned HTTP {e.code} {e.reason} for {filename}")
+        raise
     except Exception as e:
         print(f"Failed to send file to Spring Boot: {str(e)}")
-        raise e
+        raise
