@@ -1,0 +1,70 @@
+name: Terraform Destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_destroy:
+        description: "Type DESTROY to authorize destroying managed resources"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/init-terraform' && inputs.confirm_destroy == 'DESTROY'
+    name: Review destroy plan
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ap-south-1
+      TF_VAR_spring_boot_jwt_token: ${{ secrets.SPRING_BOOT_JWT_TOKEN }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Show Destroy Plan
+        run: terraform plan -destroy -input=false -no-color
+
+  destroy:
+    needs: plan
+    name: Destroy managed infrastructure
+    runs-on: ubuntu-latest
+    # Configure required reviewers for this GitHub Environment.
+    environment: terraform-destroy
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ap-south-1
+      TF_VAR_spring_boot_jwt_token: ${{ secrets.SPRING_BOOT_JWT_TOKEN }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Create Destroy Plan
+        run: terraform plan -destroy -input=false -no-color -out=tfplan
+
+      - name: Destroy Managed Infrastructure
+        run: terraform apply -input=false -auto-approve tfplan
+
+

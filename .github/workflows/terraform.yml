@@ -18,6 +18,7 @@ jobs:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       AWS_REGION: "ap-south-1"
+      TF_VAR_spring_boot_jwt_token: ${{ secrets.SPRING_BOOT_JWT_TOKEN }}
 
     steps:
       - name: Checkout Code
@@ -44,7 +45,4 @@ jobs:
         if: github.ref == 'refs/heads/init-terraform' && github.event_name == 'push'
         run: terraform apply -auto-approve
 
-      - name: Rollback on Apply Failure
-        if: failure() && steps.apply.outcome == 'failure'
-        run: terraform destroy -auto-approve
 
