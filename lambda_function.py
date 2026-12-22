@@ -48,7 +48,13 @@ def lambda_handler(event, context):
             print(f"Successfully posted {filename}. Spring Boot response: {res_body}")
             return {'statusCode': res.getcode(), 'body': res_body}
     except urllib.error.HTTPError as e:
-        print(f"Spring Boot returned HTTP {e.code} {e.reason} for {filename}")
+        error_body = e.read().decode('utf-8', errors='replace')
+        # Keep diagnostics bounded and never include request headers (which contain the JWT).
+        print(
+            f"Spring Boot returned HTTP {e.code} {e.reason} for {filename}; "
+            f"WWW-Authenticate={e.headers.get('WWW-Authenticate', '<not provided>')}; "
+            f"response body={error_body[:2000]}"
+        )
         raise
     except Exception as e:
         print(f"Failed to send file to Spring Boot: {str(e)}")

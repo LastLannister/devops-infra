@@ -14,7 +14,7 @@ variable "spring_boot_jwt_token" {
   type        = string
   description = "JWT access token accepted by the Spring Boot API (without the Bearer prefix)"
   sensitive   = true
-  default     = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqb2huX2RvZSIsImlhdCI6MTc5NzkzNDkzMywiZXhwIjoxNzk3OTM4NTMzfQ.IXl3APLtF9X5EC1oOWhMpB9FQh1GVCVWzQb_reFFKNY"
+  default = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqb2huX2RvZSIsImlhdCI6MTc5NzkzNjg3MCwiZXhwIjoxNzk3OTQwNDcwfQ.-Eqyoe-V2PvWwRmMZYUIbu2mrWqk0ncWgqUO9ZAGCRE"
 }
 
 
