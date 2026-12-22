@@ -134,7 +134,8 @@ resource "aws_lambda_function" "s3_forwarder" {
 
   environment {
     variables = {
-      SPRING_BOOT_URL = var.spring_boot_endpoint
+      SPRING_BOOT_URL       = var.spring_boot_endpoint
+      SPRING_BOOT_JWT_TOKEN = var.spring_boot_jwt_token
     }
   }
 }
